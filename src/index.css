@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --surface: #08132a;
+  --surface-dim: #08132a;
+  --surface-bright: #2f3952;
+  --surface-container-lowest: #030d25;
+  --surface-container-low: #101b33;
+  --surface-container: #151f37;
+  --surface-container-high: #1f2942;
+  --surface-container-highest: #2a344d;
+  --on-surface: #d9e2ff;
+  --on-surface-variant: #c6c6cf;
+  --inverse-surface: #d9e2ff;
+  --inverse-on-surface: #263049;
+  --outline: #909099;
+  --outline-variant: #45464e;
+  --surface-tint: #bac5f0;
+  --primary: #bac5f0;
+  --on-primary: #242f52;
+  --primary-container: #0f1b3d;
+  --on-primary-container: #7984ab;
+  --inverse-primary: #525d83;
+  --secondary: #59de9b;
+  --on-secondary: #003921;
+  --secondary-container: #00a669;
+  --on-secondary-container: #00311c;
+  --tertiary: #c6c6c7;
+  --on-tertiary: #2f3131;
+  --tertiary-container: #1b1d1d;
+  --on-tertiary-container: #848585;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --primary-fixed: #dbe1ff;
+  --primary-fixed-dim: #bac5f0;
+  --on-primary-fixed: #0d1a3c;
+  --on-primary-fixed-variant: #3a4569;
+  --secondary-fixed: #78fbb6;
+  --secondary-fixed-dim: #59de9b;
+  --on-secondary-fixed: #002111;
+  --on-secondary-fixed-variant: #005232;
+  --tertiary-fixed: #e2e2e2;
+  --tertiary-fixed-dim: #c6c6c7;
+  --on-tertiary-fixed: #1a1c1c;
+  --on-tertiary-fixed-variant: #454747;
+  --background: #08132a;
+  --on-background: #d9e2ff;
+  --surface-variant: #2a344d;
+  --on-background: #d9e2ff;
+
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --unit: 8px;
+  --gutter: 24px;
+  --margin-desktop: 64px;
+  --margin-mobile: 20px;
+  --section-gap: 120px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--on-background);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100svh;
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  border: none;
+  text-align: left;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}

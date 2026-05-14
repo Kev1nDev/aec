@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AEC Automotive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "inverse-surface": "#d9e2ff",
+                      "surface-dim": "#08132a",
+                      "on-secondary": "#003921",
+                      "surface-container-high": "#1f2942",
+                      "inverse-primary": "#525d83",
+                      "secondary-fixed-dim": "#59de9b",
+                      "surface-variant": "#2a344d",
+                      "surface-tint": "#bac5f0",
+                      "tertiary": "#c6c6c7",
+                      "background": "#08132a",
+                      "on-secondary-fixed-variant": "#005232",
+                      "on-secondary-fixed": "#002111",
+                      "on-tertiary-container": "#848585",
+                      "on-primary-fixed-variant": "#3a4569",
+                      "primary-fixed": "#dbe1ff",
+                      "on-tertiary": "#2f3131",
+                      "surface": "#08132a",
+                      "secondary-fixed": "#78fbb6",
+                      "secondary-container": "#00a669",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-error": "#690005",
+                      "tertiary-fixed": "#e2e2e2",
+                      "surface-container-low": "#101b33",
+                      "outline": "#909099",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-lowest": "#030d25",
+                      "on-secondary-container": "#00311c",
+                      "error-container": "#93000a",
+                      "inverse-on-surface": "#263049",
+                      "tertiary-container": "#1b1d1d",
+                      "surface-container": "#151f37",
+                      "error": "#ffb4ab",
+                      "primary-fixed-dim": "#bac5f0",
+                      "on-surface-variant": "#c6c6cf",
+                      "primary": "#bac5f0",
+                      "on-primary-fixed": "#0d1a3c",
+                      "surface-bright": "#2f3952",
+                      "outline-variant": "#45464e",
+                      "on-primary": "#242f52",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "secondary": "#59de9b",
+                      "on-surface": "#d9e2ff",
+                      "on-primary-container": "#7984ab",
+                      "surface-container-highest": "#2a344d",
+                      "primary-container": "#0f1b3d",
+                      "on-background": "#d9e2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "unit": "8px",
+                      "margin-mobile": "20px",
+                      "gutter": "24px",
+                      "section-gap": "120px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Barlow Condensed"
+                      ],
+                      "display-lg": [
+                              "Barlow Condensed"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Barlow Condensed"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Barlow Condensed"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "84px",
+                              {
+                                      "lineHeight": "90px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "36px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "38px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body-md');
+        }
+        .grid-bg {
+            background-image: linear-gradient(theme('colors.outline-variant') 1px, transparent 1px),
+            linear-gradient(90deg, theme('colors.outline-variant') 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-md transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-full">
+<div class="flex items-center gap-4 hover:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-[32px]" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span class="text-headline-md font-headline-md font-bold tracking-tighter text-on-surface dark:text-on-surface">AEC AUTOMOTIVE</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-sm text-label-sm text-secondary font-bold hover:text-secondary transition-colors duration-300 uppercase tracking-widest" href="#">Portal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors duration-300 uppercase tracking-widest" href="#">Products</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors duration-300 uppercase tracking-widest" href="#">Specs</a>
+</nav>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-widest rounded hover:bg-secondary transition-colors duration-300 shadow-[0_0_15px_rgba(89,222,155,0.3)]">
+                TECHNICAL PORTAL
+            </button>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[795px] flex items-center pt-20 pb-32 overflow-hidden border-b border-outline-variant/20">
+<div class="absolute inset-0 grid-bg z-0 pointer-events-none"></div>
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary-container/40 to-transparent z-0 pointer-events-none"></div>
+<div class="container mx-auto px-margin-desktop relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/20 w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(89,222,155,0.8)]"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Engineered Excellence</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[100px] md:leading-[100px] text-on-surface uppercase drop-shadow-2xl">
+                        PRECISION QUE <br/><span class="text-secondary">MUEVE TU MOTOR</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        High-performance automotive components designed for rigorous industrial standards. Experience unmatched durability and precision engineering.
+                    </p>
+<div class="flex gap-4 mt-4">
+<button class="px-8 py-4 bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-widest rounded flex items-center gap-2 hover:bg-secondary-fixed transition-all hover:shadow-[0_0_20px_rgba(89,222,155,0.4)]">
+                            Explore Catalog
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-transparent border-2 border-outline-variant text-on-surface font-label-sm text-label-sm uppercase tracking-widest rounded hover:border-secondary hover:text-secondary transition-colors">
+                            Technical Specs
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute inset-0 bg-secondary/10 blur-[100px] rounded-full z-0 group-hover:bg-secondary/20 transition-all duration-700"></div>
+<img alt="Mechanical Component" class="relative z-10 w-full h-auto object-cover rounded-xl shadow-2xl transform group-hover:scale-[1.02] transition-transform duration-500 border border-outline-variant/30" data-alt="A highly detailed, photorealistic render of a complex mechanical automotive component, possibly a turbocharger or engine block part. The metal surfaces are dark and glossy, reflecting a strong, dramatic neon green light from an unseen source. The background is pitch black, emphasizing the intricate engineering details, gears, and metallic textures of the component. The overall mood is industrial, high-tech, and powerful." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVdZBD_UlhodnYQMjNsh9vTOPTCz99G5xAOcbulaB4bRLin9PsESJ0C9yeTvxxlCEn6jGZrn4x1m6mQYxf-LmRRwfThq2J6B0S46yPjXbRzhk1RTtatF8Sa1ZpsIOZmncrtrbM6e04-boe0OcvfHCNiTcreObkDEMBVlDpk42I-WtLcIJn9T0NVV1iY8bcB4IgZvHDjUOJZFdhUDs0-HrHnaTm2uy-JLicZMEesVu73I-YD0mGGujpbwSx9L8kqcdM5TpNumdtjTI"/>
+<!-- Floating Tech Specs -->
+<div class="absolute top-10 -left-10 bg-surface-container-high/90 backdrop-blur border border-outline-variant/50 p-4 rounded shadow-xl z-20 hidden md:block">
+<div class="font-label-sm text-label-sm text-secondary mb-1">TOLERANCE</div>
+<div class="font-headline-md text-headline-md text-on-surface">±0.001mm</div>
+</div>
+<div class="absolute bottom-10 -right-5 bg-surface-container-high/90 backdrop-blur border border-outline-variant/50 p-4 rounded shadow-xl z-20 hidden md:block">
+<div class="font-label-sm text-label-sm text-secondary mb-1">ALLOY</div>
+<div class="font-headline-md text-headline-md text-on-surface">Ti-6Al-4V</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="py-section-gap relative">
+<div class="container mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase">Technical Categories</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">Browse our specialized divisions for high-grade automotive solutions.</p>
+</div>
+<a class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1 hover:underline underline-offset-4 decoration-2" href="#">
+                        View All Categories <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Category Card 1 -->
+<div class="group bg-surface-container border border-outline-variant/30 rounded-lg p-6 hover:border-secondary/50 transition-all duration-300 relative overflow-hidden flex flex-col h-full hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(89,222,155,0.1)]">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-[40px] mb-6" style="font-variation-settings: 'FILL' 0;">local_gas_station</span>
+<h3 class="font-headline-md text-[24px] leading-tight text-on-surface uppercase mb-3 flex-grow">BOMBAS DE GASOLINA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">High-flow fuel delivery systems for optimal combustion.</p>
+<a class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                            View Specs <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Category Card 2 -->
+<div class="group bg-surface-container border border-outline-variant/30 rounded-lg p-6 hover:border-secondary/50 transition-all duration-300 relative overflow-hidden flex flex-col h-full hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(89,222,155,0.1)]">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-[40px] mb-6" style="font-variation-settings: 'FILL' 0;">format_paint</span>
+<h3 class="font-headline-md text-[24px] leading-tight text-on-surface uppercase mb-3 flex-grow">PINTURAS AEROSOL</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">Industrial-grade coatings with high thermal resistance.</p>
+<a class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                            View Specs <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Category Card 3 -->
+<div class="group bg-surface-container border border-outline-variant/30 rounded-lg p-6 hover:border-secondary/50 transition-all duration-300 relative overflow-hidden flex flex-col h-full hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(89,222,155,0.1)]">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-[40px] mb-6" style="font-variation-settings: 'FILL' 0;">filter_alt</span>
+<h3 class="font-headline-md text-[24px] leading-tight text-on-surface uppercase mb-3 flex-grow">FILTROS DE GASOLINA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">Micro-filtration elements to protect delicate engine internals.</p>
+<a class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                            View Specs <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Category Card 4 -->
+<div class="group bg-surface-container border border-outline-variant/30 rounded-lg p-6 hover:border-secondary/50 transition-all duration-300 relative overflow-hidden flex flex-col h-full hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(89,222,155,0.1)]">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-[40px] mb-6" style="font-variation-settings: 'FILL' 0;">water_drop</span>
+<h3 class="font-headline-md text-[24px] leading-tight text-on-surface uppercase mb-3 flex-grow">SILICON AUTOMOTRIZ</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">High-temp RTV sealants for uncompromising gaskets.</p>
+<a class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                            View Specs <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="py-section-gap bg-surface-container-low border-y border-outline-variant/20 relative overflow-hidden">
+<div class="absolute inset-0 grid-bg z-0 pointer-events-none"></div>
+<div class="container mx-auto px-margin-desktop relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase">Featured Components</h2>
+<div class="w-24 h-1 bg-secondary mx-auto mt-4 rounded-full shadow-[0_0_10px_rgba(89,222,155,0.5)]"></div>
+</div>
+<div class="flex overflow-x-auto pb-8 -mx-margin-desktop px-margin-desktop gap-6 snap-x snap-mandatory hide-scrollbar" style="scrollbar-width: none;">
+<!-- Product 1 -->
+<div class="min-w-[300px] w-[350px] bg-surface border border-outline-variant/30 rounded-xl p-6 snap-center flex flex-col relative group">
+<div class="absolute top-4 right-4 bg-surface-variant text-on-surface font-label-sm text-[10px] px-2 py-1 rounded border border-outline-variant/50">SKU: V8-TA-299</div>
+<div class="h-48 flex items-center justify-center mb-6 relative">
+<div class="absolute inset-0 bg-secondary/5 rounded-full blur-xl group-hover:bg-secondary/20 transition-all"></div>
+<img alt="V8 TURBO ACTUATOR" class="relative z-10 w-full h-full object-contain drop-shadow-2xl" data-alt="A studio macro shot of an industrial automotive V8 turbo actuator. The metal component is isolated on a dark background, featuring brushed aluminum textures and intricate mechanical linkages. A subtle green rim light highlights the edges of the metal, emphasizing its precision engineering and high-performance nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-Q_Si1ZiE9oEY79iQLto1Ocql65SANCgIbEEyoWJcXmJwLKL98Vtjiil9kbDNCfVtbOdrMjTnCtuFpE5hYeRqB4Z0qcCHqUyszudAED_dRtcyBb3x6lvXprq-iB2SsqfQhM3oiS9rTF9i3NjKxVF4IaOBxcY3J5HxrGovfc9N_vXuCzvSTD9u9Cv11Qfz-PUVtz7Qr13cS3pSambgOC0SFRFMa23vuV3P6jBR2GjOdcc4GMJ9Pk9FD_uznXfVIy3O9VXnjQgnq8w"/>
+</div>
+<h3 class="font-headline-md text-[24px] text-on-surface uppercase mb-1">V8 TURBO ACTUATOR</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Variable geometry turbine control unit.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-label-sm text-[18px] text-secondary font-bold">$450.00</span>
+<button class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant hover:border-secondary hover:text-secondary transition-colors text-on-surface">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="min-w-[300px] w-[350px] bg-surface border border-outline-variant/30 rounded-xl p-6 snap-center flex flex-col relative group">
+<div class="absolute top-4 right-4 bg-surface-variant text-on-surface font-label-sm text-[10px] px-2 py-1 rounded border border-outline-variant/50">SKU: O2-SA-104</div>
+<div class="h-48 flex items-center justify-center mb-6 relative">
+<div class="absolute inset-0 bg-secondary/5 rounded-full blur-xl group-hover:bg-secondary/20 transition-all"></div>
+<img alt="O2 SENSOR ARRAY" class="relative z-10 w-full h-full object-contain drop-shadow-2xl" data-alt="A detailed, high-contrast close-up of a high-tech automotive oxygen sensor array. The cylindrical sensor is made of polished steel with visible threading and connecting wires. It sits on a dark, reflective surface illuminated by a stark, cool white light with subtle green accents in the shadows, highlighting the precision manufacturing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMkEJ6y4uiKtziQLiAFeth5KoX2e3qX-YycHX5fkEomzWuuh_m6V2dTapnUYuxlVY57hVtqRkrldp2bRog1nWATLxb1uCOnez4uxmafHskUgEAQknLjeHAvfzGp_i_IZ8qhLXW8gPTeSa9nkWyvFOAogVB1hRsbazNeXnzQodXrdUQyPFnAYZwZ4WKdCdxLhumiIlkVmwz9qL2kPq1N5uWHZpbDvYxRCeOiL65qjg_FEbSB5eG2j0stPwE2gfwQEaLq8ma3DDnHbM"/>
+</div>
+<h3 class="font-headline-md text-[24px] text-on-surface uppercase mb-1">O2 SENSOR ARRAY</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Wideband exhaust gas lambda sensor.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-label-sm text-[18px] text-secondary font-bold">$125.50</span>
+<button class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant hover:border-secondary hover:text-secondary transition-colors text-on-surface">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="min-w-[300px] w-[350px] bg-surface border border-outline-variant/30 rounded-xl p-6 snap-center flex flex-col relative group">
+<div class="absolute top-4 right-4 bg-surface-variant text-on-surface font-label-sm text-[10px] px-2 py-1 rounded border border-outline-variant/50">SKU: SM-KT-882</div>
+<div class="h-48 flex items-center justify-center mb-6 relative">
+<div class="absolute inset-0 bg-secondary/5 rounded-full blur-xl group-hover:bg-secondary/20 transition-all"></div>
+<img alt="SYNCHRO MESH KIT" class="relative z-10 w-full h-full object-contain drop-shadow-2xl" data-alt="A meticulously arranged collection of brass and steel automotive transmission gears and synchro rings, forming a synchro mesh kit. They are laid out on a dark, carbon-fiber textured background. The lighting is cinematic, casting long shadows and emphasizing the sharp teeth and perfect circular geometry of the gears. A faint green hue is visible in the ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7dkLztLfs53eIvAb9sF6SQIiPkpg5dsSHdX40cdBUyzi_FH5vDOvUSlSQ7YE6QXCqkeqEc06zuSCI6m4NqMUu-xIiymxWhuJtMzNVhx0PkX7giLckc-4zeIF_Rmpla6cQzt9zfgdHIfYlqgTpE4dw_x7RUc0-621mAN-jkUdCU4FPZffpqDtV_H2ijm_We9h1yNB6XRtD9s8gbAoCq--4tyr_F0WcmDYZ5M0-ic9QrJ3LGFajJfcO7laoWWNMOYA3rX0pCnZx8jY"/>
+</div>
+<h3 class="font-headline-md text-[24px] text-on-surface uppercase mb-1">SYNCHRO MESH KIT</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4">Brass alloy synchronizer ring set.</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-label-sm text-[18px] text-secondary font-bold">$310.00</span>
+<button class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant hover:border-secondary hover:text-secondary transition-colors text-on-surface">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust & Quality -->
+<section class="py-section-gap relative">
+<div class="container mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-display-lg text-[64px] leading-none text-on-surface uppercase mb-6">
+                            UNCOMPROMISING <br/><span class="text-secondary">QUALITY</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                            Our components undergo rigorous stress testing to meet and exceed OEM specifications. We don't just supply parts; we engineer reliability into every mechanism.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest mb-1">Logistics</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Global supply chain integration.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest mb-1">Assurance</h4>
+<p class="font-body-md text-sm text-on-surface-variant">ISO 9001 certified manufacturing.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">settings</span>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest mb-1">Technical</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Expert engineering support.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest mb-1">Compliance</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Strict adherence to industry specs.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative h-[600px] w-full rounded-2xl overflow-hidden border border-outline-variant/30">
+<div class="absolute inset-0 bg-surface/40 z-10"></div>
+<div class="absolute inset-0 grid-bg z-20 pointer-events-none"></div>
+<img alt="Testing Facility" class="absolute inset-0 w-full h-full object-cover grayscale mix-blend-luminosity opacity-60" data-alt="A wide shot inside a clean, ultra-modern automotive manufacturing and testing facility. The environment is dark and technical, featuring large industrial machinery and testing rigs. Several engineers in dark uniforms are interacting with complex control panels. The lighting is dominated by cool blue tones and sharp, laser-like green accents, conveying a sense of extreme precision and high-tech quality control." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs-LrseY9lXzR-hga5HqD-yWZwkPM0GyOF2_SFk1dEKlA0oIWlo_b_Yj0XuVpgANQ_Wvh0DzB28Xgg6-N50gi10dep3ZGw5bloYGc5CafyDcwLSgH2ZsejX0zIkaFmR6TutZEi_wKQ7QpepumvQK-BkFqi31izKdDtDMcIJejeWVLJhrMfw47BwyjLK870eHjTQ9q2ejeEE6p7CFES0qhhc5mSGiTakxwm2NLzjUsDOswppicMRMA2GLIH7EFR8f_E1e64ZAS8VKw"/>
+<div class="absolute inset-0 z-30 flex items-center justify-center flex-col">
+<div class="w-24 h-24 rounded-full border-2 border-secondary flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(89,222,155,0.4)] bg-surface/50 backdrop-blur">
+<span class="font-display-lg text-[40px] text-secondary">AEC</span>
+</div>
+<div class="text-center font-label-sm text-label-sm text-on-surface tracking-[0.2em] uppercase bg-surface/80 backdrop-blur px-6 py-2 rounded border border-outline-variant/50">
+                                Parameter Tolerances: Nominal
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full relative bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/20 shadow-none overflow-hidden">
+<div class="absolute font-headline-lg text-[200px] leading-none opacity-5 text-on-surface whitespace-nowrap -bottom-10 left-0 pointer-events-none select-none">
+            AEC AUTOMOTIVE
+        </div>
+<div class="flex flex-col md:flex-row justify-between items-center py-16 px-margin-desktop gap-gutter relative z-10">
+<div class="flex items-center gap-2 mb-6 md:mb-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span class="font-headline-md text-[20px] font-bold tracking-tighter text-on-surface">AEC AUTOMOTIVE</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-8 mb-6 md:mb-0">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary hover:underline decoration-2 underline-offset-4 hover:translate-y-[-2px] transition-all" href="#">Schematics</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary hover:underline decoration-2 underline-offset-4 hover:translate-y-[-2px] transition-all" href="#">Resources</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary hover:underline decoration-2 underline-offset-4 hover:translate-y-[-2px] transition-all" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary hover:underline decoration-2 underline-offset-4 hover:translate-y-[-2px] transition-all" href="#">Compliance</a>
+</nav>
+<div class="font-body-md text-body-md text-secondary dark:text-secondary">
+                © 2024 AEC Automotive. Engineered Excellence.
+            </div>
+</div>
+</footer>
+</body></html>

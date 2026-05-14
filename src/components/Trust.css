@@ -1,0 +1,211 @@
+.trust {
+  padding: var(--section-gap) 0;
+  position: relative;
+  background: var(--surface);
+}
+
+.trust__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--margin-desktop);
+}
+
+.trust__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.trust__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+
+.trust__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+
+.trust__title-accent {
+  color: var(--secondary);
+}
+
+.trust__line {
+  width: 48px;
+  height: 3px;
+  background: var(--secondary);
+  border-radius: var(--radius-full);
+  margin: 16px auto 0;
+  box-shadow: 0 0 8px rgba(89, 222, 155, 0.4);
+}
+
+.trust__desc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  margin-top: 16px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.trust__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--surface-container);
+  border: 1px solid rgba(69, 70, 78, 0.3);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.trust__item {
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.trust__item:hover {
+  background: rgba(0, 166, 105, 0.05);
+}
+
+.trust__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: rgba(69, 70, 78, 0.3);
+}
+
+.trust__item-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  border-radius: var(--radius);
+  background: rgba(0, 166, 105, 0.08);
+  border: 1px solid rgba(89, 222, 155, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  transition: all 0.3s ease;
+}
+
+.trust__item:hover .trust__item-icon {
+  background: rgba(0, 166, 105, 0.15);
+  border-color: rgba(89, 222, 155, 0.3);
+}
+
+.trust__item-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.trust__item-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  margin-bottom: 8px;
+}
+
+.trust__item-desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
+.trust__item-divider {
+  display: none;
+}
+
+.trust__cta {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.trust__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--on-secondary);
+  background: var(--secondary);
+  padding: 16px 36px;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(89, 222, 155, 0.2);
+}
+
+.trust__btn:hover {
+  background: var(--secondary-fixed);
+  box-shadow: 0 0 30px rgba(89, 222, 155, 0.4);
+  transform: translateY(-2px);
+}
+
+.trust__btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.trust__btn:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1024px) {
+  .trust__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trust__item:nth-child(2)::after {
+    display: none;
+  }
+
+  .trust__item:nth-child(1),
+  .trust__item:nth-child(2) {
+    border-bottom: 1px solid rgba(69, 70, 78, 0.3);
+  }
+
+  .trust__inner {
+    padding: 0 var(--margin-mobile);
+  }
+}
+
+@media (max-width: 640px) {
+  .trust__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust__item:not(:last-child)::after {
+    display: none;
+  }
+
+  .trust__item {
+    border-bottom: 1px solid rgba(69, 70, 78, 0.3);
+  }
+
+  .trust__item:last-child {
+    border-bottom: none;
+  }
+}
